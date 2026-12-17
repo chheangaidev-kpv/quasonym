@@ -6,7 +6,8 @@ import {
   getLikeState, toggleLike, getComments, getCommentCount, addComment,
   toggleCommentLike, deleteComment, isCommentLiked, engagementScore,
   getReaderName, setReaderName, timeAgo, initCloud, isCloudEnabled,
-  hydrateCloud, onCloudChange, logRead, getReadStats
+  hydrateCloud, onCloudChange, logRead, getReadStats,
+  getSession, onAuthChange, signInWithEmail, signOutUser
 } from "./components/cloud.js";
 
 /* ---------- Cloud database configuration ----------
@@ -178,6 +179,7 @@ let replyingTo = null;
 let currentArticleId = null;
 let pendingCommentTarget = null;
 let sessionTimer = 0;
+let authUser = null;
 
 /* ---------- Bespoke Architectural QSN Badge + Two-Tone QUASONYM Wordmark ---------- */
 function renderLogoSVG(inverted = false, uid = "qsn", withSub = true) {
@@ -1254,7 +1256,7 @@ function renderArticleView(root, articleId) {
               <div class="comment-form-row">
                 <div class="flex-1 min-w-0">
                   <label class="sr-only" for="comment-name">${escapeHtml(t("namePlaceholder"))}</label>
-                  <input id="comment-name" type="text" maxlength="40" value="${escapeHtml(getReaderName())}" placeholder="${escapeHtml(t("namePlaceholder"))}" class="comment-name-input">
+                  <input id="comment-name" type="text" maxlength="40" value="${escapeHtml(getReaderName() || authDisplayName())}" placeholder="${escapeHtml(t("namePlaceholder"))}" class="comment-name-input">
                   <label class="sr-only" for="comment-input">${escapeHtml(t("addCommentPlaceholder"))}</label>
                   <textarea id="comment-input" rows="3" required maxlength="1200" placeholder="${escapeHtml(t("addCommentPlaceholder"))}" class="comment-textarea"></textarea>
                   <div class="comment-form-foot">
@@ -2416,6 +2418,66 @@ function setReadingDrawer(open) {
   }
 }
 
+/* ---------- Reader accounts (only when Supabase is configured) ---------- */
+function authDisplayName() {
+  if (!authUser) return "";
+  return authUser.user_metadata?.full_name || (authUser.email ? authUser.email.split("@")[0] : "");
+}
+
+function setAuthUser(user) {
+  authUser = user;
+  const label = $("#auth-label");
+  if (label) label.textContent = user ? authDisplayName() : t("signin");
+  const nameInput = $("#comment-name");
+  if (user && nameInput && !nameInput.value) nameInput.value = authDisplayName();
+}
+
+async function initAuth() {
+  if (!isCloudEnabled()) return;
+  const btn = $("#auth-btn");
+  if (btn) btn.classList.remove("hidden");
+  setAuthUser((await getSession())?.user || null);
+  onAuthChange(session => setAuthUser(session?.user || null));
+}
+
+function openAuthModal() {
+  if (authUser) {
+    openModal("Your account", `
+      <p class="mb-4 text-[13px] text-[#334155]">Signed in as <strong>${escapeHtml(authUser.email || authDisplayName())}</strong></p>
+      <button type="button" id="auth-signout" class="w-full bg-[#141414] hover:bg-black text-white font-bold h-10 rounded text-sm">Sign out</button>
+    `);
+    $("#auth-signout").addEventListener("click", async () => {
+      await signOutUser();
+      closeModal();
+      setAuthUser(null);
+      showToast("Signed out.");
+    });
+    return;
+  }
+
+  openModal(t("signin"), `
+    <form id="auth-form" class="space-y-3">
+      <p class="text-[13px] leading-relaxed text-[#334155]">Enter your email and we'll send a one-time sign-in link. No password needed.</p>
+      <input id="auth-email" type="email" required placeholder="you@example.com" class="w-full border border-[#E6E8EA] rounded px-3 h-10 text-sm text-[#141414] outline-none focus:border-[#1D4ED8]">
+      <button type="submit" class="w-full bg-[#1D4ED8] hover:bg-[#1E40AF] text-white font-bold h-10 rounded text-sm">${t("signin")}</button>
+      <p id="auth-status" class="text-[12px] leading-relaxed text-[#64748B]" role="status"></p>
+    </form>
+  `);
+
+  $("#auth-form").addEventListener("submit", async e => {
+    e.preventDefault();
+    const email = $("#auth-email").value.trim();
+    const status = $("#auth-status");
+    if (status) status.textContent = "Sending…";
+    const { error } = await signInWithEmail(email);
+    if (status) {
+      status.textContent = error
+        ? `Could not send the link: ${error}`
+        : "Check your inbox - the sign-in link expires in a few minutes.";
+    }
+  });
+}
+
 $("#modal-close").addEventListener("click", closeModal);
 $("#modal-root").addEventListener("click", e => {
   if (e.target === $("#modal-root")) closeModal();
@@ -2646,6 +2708,8 @@ document.addEventListener("submit", async e => {
   showToast(t("commentPosted"));
 });
 
+$("#auth-btn").addEventListener("click", openAuthModal);
+
 $("#back-to-top").addEventListener("click", () => {
   window.scrollTo({ top: 0, behavior: prefersReducedMotion() ? "auto" : "smooth" });
   const main = $("#app-view");
@@ -2779,6 +2843,7 @@ initArticles();
 renderRoute();
 initConsent();
 updateReadingCount();
+initAuth();
 if (isCloudEnabled()) {
   hydrateCloud().then(ok => { if (ok) renderRoute(); });
 }

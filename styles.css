@@ -535,6 +535,10 @@ button:hover .hl {
   background: rgba(255, 255, 255, 0.12);
 }
 
+.header-btn.hidden {
+  display: none;
+}
+
 .reading-count {
   min-width: 16px;
   height: 16px;

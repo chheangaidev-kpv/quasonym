@@ -86,3 +86,16 @@ Realtime is already wired in `components/cloud.js`: new comments and likes on ot
 | Database unreachable | Last cache | Falls back to `localStorage` queue |
 
 The spam / profanity / URL moderation filter runs **before** anything is written to the database or local storage.
+
+## 7. Reader accounts (magic-link sign in)
+
+The site ships with a Sign in button that stays hidden until Supabase is configured.
+
+1. In Supabase: **Authentication → Providers → Email** and enable the email provider (OTP / magic link).
+2. **Authentication → URL Configuration**:
+   - **Site URL**: `https://lychheangaidev.com` (or your `github.io` address while testing)
+   - **Redirect URLs**: add the same URL, plus `http://localhost:8765` for local testing.
+3. Optional: enable **Google** or **GitHub** providers for one-click sign in.
+4. Readers enter their email, receive a one-time link, and are signed in without a password. Their name is prefilled on comments.
+
+Auth uses the same `SUPABASE_URL` and `SUPABASE_ANON_KEY` constants in `app.js` - no extra keys. The anon key is safe for auth; row-level security protects the tables.

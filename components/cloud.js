@@ -227,6 +227,42 @@ export function engagementScore(articleId) {
   return getLikeState(articleId).count * 2 + getCommentCount(articleId) * 3;
 }
 
+/* ---------- Reader accounts (Supabase Auth) ---------- */
+export async function getSession() {
+  if (!client) return null;
+  try {
+    const { data } = await client.auth.getSession();
+    return data.session || null;
+  } catch (_) {
+    return null;
+  }
+}
+
+export function onAuthChange(callback) {
+  if (!client) return () => {};
+  const { data } = client.auth.onAuthStateChange((_event, session) => callback(session));
+  return () => data.subscription.unsubscribe();
+}
+
+export async function signInWithEmail(email) {
+  if (!client) return { error: "Cloud auth is not configured" };
+  try {
+    const redirectTo = `${window.location.origin}${window.location.pathname}`;
+    const { error } = await client.auth.signInWithOtp({
+      email,
+      options: { emailRedirectTo: redirectTo }
+    });
+    return { error: error ? error.message : null };
+  } catch (err) {
+    return { error: String(err && err.message ? err.message : err) };
+  }
+}
+
+export async function signOutUser() {
+  if (!client) return;
+  try { await client.auth.signOut(); } catch (_) {}
+}
+
 export function getReaderName() { return local.getReaderName(); }
 export function setReaderName(name) { local.setReaderName(name); }
 export function timeAgo(ts) { return local.timeAgo(ts); }
