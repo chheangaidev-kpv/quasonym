@@ -388,7 +388,7 @@ function leaderboardAdHTML() {
     <div class="bg-[#F6F6F6] border-y border-[#E6E8EA] py-3 px-4 my-5 ad-wrapper-728" role="complementary" aria-label="Advertisement">
       <div class="mono text-[10px] tracking-widest text-[#545658] text-center h-4 leading-4">${t("ad")}</div>
       <div class="slot mx-auto w-full max-w-[728px] h-[90px] mt-1">
-        <span>728×90 · Adsterra Leaderboard Slot</span>
+        <span>728 × 90</span>
       </div>
     </div>
   `;
@@ -399,7 +399,7 @@ function sidebarAdHTML() {
     <div class="bg-[#F6F6F6] border border-[#E6E8EA] p-2.5 ad-wrapper-300" role="complementary" aria-label="Advertisement">
       <div class="mono text-[10px] tracking-widest text-[#545658] text-center h-4 leading-4">${t("ad")}</div>
       <div class="slot w-full h-[250px] mt-1">
-        <span>300×250 · Adsterra Native / Display</span>
+        <span>300 × 250</span>
       </div>
     </div>
   `;
@@ -412,7 +412,7 @@ function midArticleAdHTML() {
       <div class="mid-ad-label">${t("ad")}</div>
       <div class="mid-ad-frame">
         <div class="mid-ad-slot">
-          <span>728×90 / 300×250 · Adsterra Responsive Slot</span>
+          <span>728 × 90</span>
         </div>
       </div>
     </div>
@@ -776,6 +776,28 @@ function startTickerPulse() {
 }
 
 /* ---------- Card Components ---------- */
+function compactRowHTML(article) {
+  return `
+    <a href="#/article/${article.id}" class="group flex items-start gap-3 py-3 border-b border-[#E6E8EA]">
+      <div class="w-[74px] shrink-0">
+        ${imgHTML(article.image, artTitle(article))}
+      </div>
+      <div class="min-w-0">
+        <div class="flex flex-wrap items-center gap-1.5 mb-1">
+          ${badgeHTML(article, false)}
+          <span class="text-[10px] font-semibold uppercase tracking-wide text-[#64748B]">${catLabel(article.primaryCat)}</span>
+        </div>
+        <h3 class="serif text-[15px] font-bold leading-snug text-[#141414] group-hover:underline">${artTitle(article)}</h3>
+        <div class="mt-1 flex items-center gap-2.5 text-[11px] text-[#64748B]">
+          ${likeButtonHTML(article.id)}
+          ${commentLinkHTML(article.id)}
+          <span class="ml-auto">${article.readMin || 1} ${t("mr")}</span>
+        </div>
+      </div>
+    </a>
+  `;
+}
+
 function storyCardHTML(article, compact = false) {
   const isSaved = bookmarks.has(article.id);
   return `
@@ -874,8 +896,13 @@ function renderHomeView(root) {
         </article>
       </div>
 
-      <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-5 content-start">
-        ${secondary.map(a => storyCardHTML(a)).join("")}
+      <div class="lg:col-span-7">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-x-5">
+          ${secondary.slice(0, 2).map(a => storyCardHTML(a)).join("")}
+        </div>
+        <div class="border-t border-[#E6E8EA]">
+          ${secondary.slice(2, 6).map(a => compactRowHTML(a)).join("")}
+        </div>
       </div>
     </section>
 
@@ -1252,7 +1279,7 @@ function renderArticleView(root, articleId) {
               <div class="rail-ad-head">${t("ad")}</div>
               <div class="rail-ad-frame">
                 <div class="slot w-full h-[250px]">
-                  <span>300×250 · Adsterra Native / Display</span>
+                  <span>300 × 250</span>
                 </div>
               </div>
             </div>
