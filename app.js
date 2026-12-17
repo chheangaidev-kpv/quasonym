@@ -2281,7 +2281,11 @@ function setMobileDrawer(open) {
   drawer.setAttribute("aria-hidden", String(!open));
   backdrop.classList.toggle("open", open);
   backdrop.setAttribute("aria-hidden", String(!open));
-  if (menuBtn) menuBtn.setAttribute("aria-expanded", String(open));
+  if (menuBtn) {
+    menuBtn.setAttribute("aria-expanded", String(open));
+    menuBtn.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+    menuBtn.classList.toggle("is-open", open);
+  }
   document.body.classList.toggle("drawer-open", open);
   if (open) {
     const closeBtn = $("#mobile-drawer-close");
