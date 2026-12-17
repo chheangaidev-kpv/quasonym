@@ -1863,12 +1863,58 @@ button:hover .hl {
   border-bottom-color: #38BDF8;
 }
 
-/* Article typography */
+/* Article typography - long-form magazine setting */
 .article-body p {
-  font-size: var(--article-size);
+  font-family: Newsreader, "Kantumruy Pro", Georgia, serif;
+  font-size: 18px;
   line-height: 1.72;
+  letter-spacing: 0.003em;
   color: #1F2328;
-  margin-bottom: 1.35rem;
+  margin-bottom: 1.3rem;
+}
+
+.article-dek {
+  font-family: Newsreader, "Kantumruy Pro", Georgia, serif;
+  font-size: 19px;
+  line-height: 1.55;
+  color: #475569;
+}
+
+/* Drop cap opens the story like a printed feature */
+.article-body > p:first-of-type::first-letter {
+  float: left;
+  font-family: Newsreader, Georgia, serif;
+  font-size: 52px;
+  line-height: 0.84;
+  font-weight: 600;
+  padding: 5px 8px 0 0;
+  color: #0F172A;
+}
+
+body.km .article-body > p:first-of-type::first-letter {
+  float: none;
+  font-size: inherit;
+  line-height: inherit;
+  font-weight: inherit;
+  padding: 0;
+  color: inherit;
+}
+
+/* Closing square marks the end of the piece */
+.article-end {
+  margin-top: 6px;
+  padding-top: 10px;
+  color: #1D4ED8;
+  font-size: 11px;
+  line-height: 1;
+  letter-spacing: 0.1em;
+}
+
+/* Smooth anchor travel, unless the reader asked for less motion */
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
 }
 
 /* Reading progress bar (updated via requestAnimationFrame) */

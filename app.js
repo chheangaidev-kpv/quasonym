@@ -1142,7 +1142,7 @@ function renderArticleView(root, articleId) {
         <h1 class="serif text-[32px] sm:text-[38px] font-bold leading-[1.14] tracking-[-0.01em] text-[#0F172A] mt-2.5">
           ${artTitle(article)}
         </h1>
-        <p class="mt-3 text-[17px] leading-relaxed text-[#475569]">${artDeck(article)}</p>
+        <p class="article-dek mt-3">${artDeck(article)}</p>
         <div class="mt-4 flex flex-wrap items-center gap-x-2.5 gap-y-1 text-[12.5px] text-[#64748B]">
           <span class="font-bold text-[#0F172A]">By ${escapeHtml(article.author || "Quasonym Research Desk")}</span>
           <span aria-hidden="true">·</span>
@@ -1207,6 +1207,7 @@ function renderArticleView(root, articleId) {
             <!-- Article body (mid-article ad is inserted after the 5th paragraph) -->
             <div id="story" class="article-body mt-6 scroll-anchor">
               ${bodyBlocks}
+              <div class="article-end" aria-hidden="true">■</div>
             </div>
           </div>
 
