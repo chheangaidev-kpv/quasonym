@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>QUASONYM (QSN) — AI, Markets & Financial Explainers</title>
+  <meta name="description" content="QUASONYM (QSN) publishes independent explainers on AI, markets, business and personal finance: clear analysis, interactive market charts and five-language coverage.">
+  <meta name="theme-color" content="#1E3A8A">
+  <link rel="canonical" href="https://lychheangaidev.com/">
+  <link rel="alternate" type="application/rss+xml" title="QUASONYM feed" href="https://lychheangaidev.com/feed.xml">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://lychheangaidev.com/">
+  <meta property="og:title" content="QUASONYM (QSN) — AI, Markets & Financial Explainers">
+  <meta property="og:description" content="Independent explainers on AI, markets, business and personal finance, with interactive charts and five-language coverage.">
+  <meta property="og:site_name" content="QUASONYM Insights">
+  <meta property="og:image" content="https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?auto=format&fit=crop&w=1200&q=80">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="QUASONYM (QSN) — AI, Markets & Financial Explainers">
+  <meta name="twitter:description" content="Independent explainers on AI, markets, business and personal finance, with interactive charts and five-language coverage.">
+  <meta name="twitter:image" content="https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?auto=format&fit=crop&w=1200&q=80">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%231E3A8A'/%3E%3Cstop offset='1' stop-color='%231D4ED8'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M0 0h26l6 6v26H0z' fill='url(%23g)'/%3E%3Ctext x='2.6' y='21.6' font-family='Plus Jakarta Sans,Inter,Arial,sans-serif' font-weight='900' font-size='11.6' letter-spacing='-0.58' fill='%23FFFFFF'%3EQSN%3C/text%3E%3Cpath d='M18.5 24.5l5-5' stroke='%2310B981' stroke-width='2' fill='none'/%3E%3Cpath d='M23.5 19.5h-4M23.5 19.5v4' stroke='%2310B981' stroke-width='2' fill='none'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://images.unsplash.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500;6..72,600;6..72,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&family=Kantumruy+Pro:wght@400;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap">
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  <script src="https://unpkg.com/lucide@latest" defer></script>
+  <script src="https://unpkg.com/lightweight-charts@4.2.0/dist/lightweight-charts.standalone.production.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebSite",
+      "name": "QUASONYM (QSN)",
+      "alternateName": "Quasonym Insights",
+      "description": "Independent explainers on AI, markets, business and personal finance, with interactive market charts and five-language coverage.",
+      "inLanguage": ["en", "de", "fr", "es", "km"],
+      "publisher": {
+        "@type": "Organization",
+        "name": "Quasonym Insights",
+        "email": "desk@quasonym.com"
+      }
+    }
+  </script>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="min-h-screen flex flex-col">
+  <a href="#app-view" class="skip-link">Skip to main content</a>
+  <div id="read-progress" aria-hidden="true"></div>
+
+  <!-- 1. Featured Insight Alert Strip (dismissible) -->
+  <div id="brief-strip" class="brief-strip">
+    <div class="brief-strip-inner">
+      <span class="brief-pill">FEATURED BRIEF</span>
+      <a id="brief-headline" class="brief-headline" href="#/">Latest explainer</a>
+      <button type="button" id="brief-dismiss" data-brief-dismiss class="brief-dismiss" aria-label="Dismiss featured brief">✕</button>
+    </div>
+  </div>
+
+  <!-- 2. Main Deep Sapphire Navigation Header -->
+  <header id="site-header" class="site-header sticky top-0 z-40">
+    <div class="header-top">
+      <a href="#/" id="logo" class="shrink-0" aria-label="Quasonym Insights home"></a>
+      <span id="tag" class="header-tag hidden 2xl:inline" data-i="tag">AI · Markets · Business · Explainers</span>
+
+      <form id="search-form" class="header-search" role="search">
+        <i data-lucide="search" class="header-search-icon"></i>
+        <input id="q" type="search" placeholder="Search insights, tickers & explainers..." aria-label="Search insights, tickers and explainers">
+        <kbd class="search-kbd" aria-hidden="true">⌘K</kbd>
+      </form>
+
+      <div class="header-actions">
+        <button id="reading-list-btn" class="header-btn" aria-label="Saved Reading List" aria-expanded="false" aria-controls="reading-drawer">
+          <i data-lucide="bookmark" class="w-4 h-4"></i>
+          <span class="hidden sm:inline">SAVED</span>
+          <span id="reading-count" class="reading-count hidden">0</span>
+        </button>
+
+        <div class="relative" id="langw">
+          <button id="langb" class="header-btn" aria-haspopup="listbox" aria-expanded="false" aria-label="Language">
+            <i data-lucide="globe" class="w-3.5 h-3.5"></i>
+            <span id="langcur">EN</span>
+            <i data-lucide="chevron-down" class="w-3 h-3"></i>
+          </button>
+          <ul id="langm" role="listbox" aria-label="Language" hidden class="absolute right-0 mt-1.5 w-48 bg-white text-[#111827] border border-[#E2E8F0] rounded-md shadow-lg z-50 py-1"></ul>
+        </div>
+
+        <button type="button" data-creator class="creator-btn">CREATOR DESK</button>
+      </div>
+    </div>
+
+    <div class="header-bottom">
+      <div class="header-bottom-inner">
+        <button id="mobile-menu-btn" class="hamburger lg:hidden" aria-label="Menu" aria-expanded="false">
+          <i data-lucide="menu" class="w-5 h-5"></i>
+        </button>
+        <nav id="topnav" class="tnav" aria-label="Sections"></nav>
+        <button type="button" data-live-terminal class="live-terminal" aria-label="Jump to the interactive candlestick terminal (simulated market data)">
+          <span class="live-terminal-dot" aria-hidden="true"></span>LIVE TERMINAL
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Menu Drawer (360px, slide-in, hidden on >= 1024px) -->
+  <div id="mobile-drawer-backdrop" class="mobile-drawer-backdrop" aria-hidden="true"></div>
+  <aside id="mobile-drawer" class="mobile-drawer" role="dialog" aria-modal="true" aria-label="Mobile navigation" aria-hidden="true">
+    <div class="flex items-center justify-between px-4 py-3 border-b border-[#E2E8F0] shrink-0">
+      <div id="mobile-drawer-logo" class="shrink-0"></div>
+      <button type="button" id="mobile-drawer-close" class="w-9 h-9 grid place-items-center rounded-md border border-[#E2E8F0] hover:bg-[#F8FAFC] text-[#111827]" aria-label="Close menu">
+        <i data-lucide="x" class="w-5 h-5"></i>
+      </button>
+    </div>
+    <div class="px-4 py-4 space-y-3 overflow-y-auto">
+      <form id="mobile-search-form" class="flex items-center gap-2 bg-[#F8FAFC] border border-[#E2E8F0] rounded-full h-9 px-3 focus-within:border-[#1D4ED8] focus-within:bg-white transition-colors">
+        <i data-lucide="search" class="w-4 h-4 text-[#475569] shrink-0"></i>
+        <input id="q-mobile" type="search" class="bg-transparent outline-none text-[13px] w-full placeholder:text-[#475569]" placeholder="Search Quasonym" aria-label="Search Quasonym">
+      </form>
+      <div id="mobile-nav-links" class="grid grid-cols-2 gap-2"></div>
+    </div>
+  </aside>
+
+  <!-- Saved Reading List Drawer -->
+  <div id="reading-backdrop" class="side-drawer-backdrop" aria-hidden="true"></div>
+  <aside id="reading-drawer" class="side-drawer" role="dialog" aria-modal="true" aria-label="Saved Reading List" aria-hidden="true">
+    <div class="flex items-center justify-between px-4 py-3 border-b border-[#E2E8F0] shrink-0">
+      <h2 class="font-bold text-[15px] flex items-center gap-2 text-[#0F172A]">
+        <i data-lucide="bookmark" class="w-4 h-4 text-[#1D4ED8]"></i>Saved Reading List
+      </h2>
+      <button type="button" id="reading-close" class="w-9 h-9 grid place-items-center rounded-md border border-[#E2E8F0] hover:bg-[#F8FAFC]" aria-label="Close reading list">
+        <i data-lucide="x" class="w-5 h-5"></i>
+      </button>
+    </div>
+    <div id="reading-briefing" class="px-4 pt-4"></div>
+    <div id="reading-items" class="p-4 space-y-3 overflow-y-auto"></div>
+  </aside>
+
+  <!-- 3. Interactive Market Quote Ribbon -->
+  <section id="tick-wrap" class="market-ribbon" aria-label="Market quotes">
+    <div class="max-w-[1320px] mx-auto px-3 sm:px-4">
+      <div id="quote-tabs" class="quote-tabs" role="group" aria-label="Market regions"></div>
+      <div id="tick" class="quote-track" aria-label="Market quotes"></div>
+      <a id="market-pulse" class="market-pulse" href="#/"></a>
+    </div>
+  </section>
+
+  <!-- 4. Quick Links -->
+  <div class="quick-links-wrap">
+    <div class="max-w-[1320px] mx-auto px-3 sm:px-4 flex items-center gap-3 overflow-x-auto no-scrollbar">
+      <span class="quick-links-label">Quick Links</span>
+      <div id="quick-links" class="flex items-center gap-2"></div>
+    </div>
+  </div>
+
+  <!-- Briefing Banner -->
+  <div id="promo" class="bg-[#1E293B] text-white relative overflow-hidden onink">
+    <div class="max-w-[1320px] mx-auto px-4 py-4 flex items-center gap-4">
+      <div class="flex-1 min-w-0 relative z-10">
+        <div class="serif text-[20px] sm:text-[26px] font-bold leading-tight" data-i="promoT">Discover Quasonym Weekly Briefing</div>
+        <p class="text-[13px] text-[#CBD5E1] mt-1" data-i="promoS"></p>
+      </div>
+      <button id="subbtn" class="relative z-10 bg-[#1D4ED8] hover:bg-[#38BDF8] hover:text-[#0F172A] text-white font-bold text-[14px] rounded px-5 h-10 shrink-0 transition-colors" data-i="sub">Subscribe</button>
+      <button id="dismiss" class="relative z-10 w-9 h-9 grid place-items-center text-[#C9CED4] hover:text-white shrink-0" aria-label="Dismiss">
+        <i data-lucide="x" class="w-5 h-5"></i>
+      </button>
+    </div>
+    <svg class="hidden md:block absolute right-24 top-0 h-full w-[300px] pointer-events-none" viewBox="0 0 300 80" preserveAspectRatio="xMaxYMid slice" aria-hidden="true">
+      <polygon points="120,0 190,0 150,80 80,80" fill="#38BDF8" opacity=".9"/>
+      <polygon points="190,0 215,0 175,80 150,80" fill="#93C5FD" opacity=".75"/>
+      <polygon points="225,0 235,0 195,80 185,80" fill="#93C5FD" opacity=".4"/>
+      <polygon points="245,0 300,0 300,80 205,80" fill="#38BDF8" opacity=".35"/>
+    </svg>
+  </div>
+
+  <!-- MAIN ROUTER VIEWPORT -->
+  <main id="app-view" class="max-w-[1320px] w-full mx-auto px-4 flex-1" tabindex="-1"></main>
+
+  <!-- TIER 6: Footer -->
+  <footer class="bg-[#1E293B] text-[#CBD5E1] mt-14 onink border-t border-[#334155]">
+    <div class="max-w-[1320px] mx-auto px-4 py-9 text-[13px]">
+      <div id="flogo" class="mb-5"></div>
+      <div id="flinks" class="flex flex-wrap gap-x-6 gap-y-2 mb-3"></div>
+      <div class="mb-5 flex flex-wrap items-center gap-x-5 gap-y-1">
+        <button type="button" id="cookie-prefs" data-cookie-prefs class="text-[12px] font-medium text-[#9AA3AD] hover:text-white hover:underline underline-offset-2" data-i="cookiePrefs">Cookie Preferences</button>
+        <button type="button" id="creator-desk" data-creator class="text-[12px] font-medium text-[#9AA3AD] hover:text-white hover:underline underline-offset-2" data-i="creatorDesk">Creator Desk</button>
+      </div>
+      <p class="max-w-3xl text-[#9AA3AD]" data-i="disc"></p>
+      <p class="mt-2 text-[#808892]" data-i="copy"></p>
+    </div>
+  </footer>
+
+  <!-- Modal Backdrop for Sign In / Subscribe / Info / Legal Views -->
+  <div id="modal-root" hidden class="fixed inset-0 z-[10000] bg-black/60 backdrop-blur-[2px] flex items-center justify-center p-4">
+    <div class="bg-white rounded-lg shadow-2xl max-w-md w-full p-6 relative border border-[#E6E8EA]" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <button id="modal-close" class="absolute right-4 top-4 w-8 h-8 grid place-items-center rounded-full hover:bg-[#F6F6F6] text-[#545658]" aria-label="Close">
+        <i data-lucide="x" class="w-4 h-4"></i>
+      </button>
+      <h2 id="modal-title" class="serif text-2xl font-bold text-[#141414] pr-8"></h2>
+      <div id="modal-body" class="mt-3 text-sm text-[#545658]"></div>
+    </div>
+  </div>
+
+  <!-- Editorial Bottom Privacy, Terms & Ad-Consent Bar (first-visit overlay) -->
+  <aside id="consent-bar" class="consent-bar is-hidden" role="region" aria-label="Privacy, terms and cookie consent" aria-hidden="true">
+    <div class="consent-inner">
+      <div id="consent-text" class="consent-copy">
+        <p>Welcome to <strong>Quasonym Insights (QSN)</strong>. By continuing to use this service, you agree to our <a href="#/legal/terms" data-legal="terms" class="consent-link">Terms of Use</a> and acknowledge that our <a href="#/legal/privacy" data-legal="privacy" class="consent-link">Privacy Policy</a> applies to your browsing session.</p>
+        <p>We and our advertising partners (including Adsterra) use cookies and similar technologies to provide services, measure traffic, and display relevant advertisements. Review our <a href="#/legal/privacy" data-legal="privacy" class="consent-link">Privacy Policy</a> and <a href="#/legal/cookies" data-legal="cookies" class="consent-link">Cookie Notice</a> for details.</p>
+      </div>
+      <button type="button" id="consent-continue" class="consent-btn" data-i="consentContinue">Continue</button>
+    </div>
+  </aside>
+
+  <button id="back-to-top" type="button" class="back-to-top" aria-label="Back to top" hidden>
+    <i data-lucide="arrow-up" class="w-4 h-4"></i>
+  </button>
+
+  <div id="toast" role="status" aria-live="polite"></div>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>

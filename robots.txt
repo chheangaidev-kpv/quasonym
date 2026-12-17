@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+# Quasonym Insights - AI, Markets, Business & Financial Explainers
+Sitemap: https://lychheangaidev.com/sitemap.xml

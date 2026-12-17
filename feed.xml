@@ -1,0 +1,172 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>QUASONYM (QSN) - AI, Markets &amp; Financial Explainers</title>
+    <link>https://lychheangaidev.com/</link>
+    <description>Independent explainers on AI, markets, business and personal finance.</description>
+    <language>en</language>
+    <lastBuildDate>Wed, 16 Dec 2026 10:42:00 +0000</lastBuildDate>
+    <atom:link href="https://lychheangaidev.com/feed.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>What a central-bank rate decision means for your borrowing costs</title>
+      <link>https://lychheangaidev.com/#/article/central-bank-rate-decision</link>
+      <guid isPermaLink="false">quasonym:central-bank-rate-decision</guid>
+      <pubDate>Wed, 16 Dec 2026 10:42:00 +0000</pubDate>
+      <description>A plain-English look at what changed, what is still uncertain, and what to watch next.</description>
+    </item>
+    <item>
+      <title>How to read a candlestick chart, explained</title>
+      <link>https://lychheangaidev.com/#/article/how-to-read-a-candlestick</link>
+      <guid isPermaLink="false">quasonym:how-to-read-a-candlestick</guid>
+      <pubDate>Wed, 16 Dec 2026 09:30:00 +0000</pubDate>
+      <description>Open, high, low, close - and what the wick is telling you about who won the session.</description>
+    </item>
+    <item>
+      <title>What the latest AI writing tools actually do well</title>
+      <link>https://lychheangaidev.com/#/article/ai-writing-tools-reality</link>
+      <guid isPermaLink="false">quasonym:ai-writing-tools-reality</guid>
+      <pubDate>Wed, 16 Dec 2026 09:00:00 +0000</pubDate>
+      <description>Separating genuine productivity gains in drafting and editing from marketing hype.</description>
+    </item>
+    <item>
+      <title>How a subscription business makes its money</title>
+      <link>https://lychheangaidev.com/#/article/subscription-business-economics</link>
+      <guid isPermaLink="false">quasonym:subscription-business-economics</guid>
+      <pubDate>Wed, 16 Dec 2026 07:00:00 +0000</pubDate>
+      <description>A breakdown of churn, lifetime value, and why recurring revenue commands higher valuations.</description>
+    </item>
+    <item>
+      <title>What a new battery study found, and what it did not</title>
+      <link>https://lychheangaidev.com/#/article/new-battery-study-findings</link>
+      <guid isPermaLink="false">quasonym:new-battery-study-findings</guid>
+      <pubDate>Wed, 16 Dec 2026 06:00:00 +0000</pubDate>
+      <description>Reading past the headlines on lab-scale energy density and commercial readiness.</description>
+    </item>
+    <item>
+      <title>How passkeys work and why they matter</title>
+      <link>https://lychheangaidev.com/#/article/how-passkeys-work</link>
+      <guid isPermaLink="false">quasonym:how-passkeys-work</guid>
+      <pubDate>Wed, 16 Dec 2026 05:00:00 +0000</pubDate>
+      <description>Why cryptographic key pairs stored on your device are replacing passwords and SMS codes.</description>
+    </item>
+    <item>
+      <title>Why gold prices moved this week: the main factors</title>
+      <link>https://lychheangaidev.com/#/article/why-gold-prices-moved</link>
+      <guid isPermaLink="false">quasonym:why-gold-prices-moved</guid>
+      <pubDate>Wed, 16 Dec 2026 04:00:00 +0000</pubDate>
+      <description>Real yields, currency moves, and central bank buying explained without the jargon.</description>
+    </item>
+    <item>
+      <title>What a Bitcoin exchange-traded product is, and is not</title>
+      <link>https://lychheangaidev.com/#/article/bitcoin-etp-explained</link>
+      <guid isPermaLink="false">quasonym:bitcoin-etp-explained</guid>
+      <pubDate>Wed, 16 Dec 2026 03:00:00 +0000</pubDate>
+      <description>How custody, expense ratios, and market-hours liquidity differ from holding coins directly.</description>
+    </item>
+    <item>
+      <title>How AI assistants handle your data, and how to check</title>
+      <link>https://lychheangaidev.com/#/article/ai-data-privacy-check</link>
+      <guid isPermaLink="false">quasonym:ai-data-privacy-check</guid>
+      <pubDate>Tue, 15 Dec 2026 09:00:00 +0000</pubDate>
+      <description>Understanding training opt-outs, zero-data-retention APIs, and workspace controls.</description>
+    </item>
+    <item>
+      <title>How currency exchange rates are quoted</title>
+      <link>https://lychheangaidev.com/#/article/currency-exchange-rates-quoted</link>
+      <guid isPermaLink="false">quasonym:currency-exchange-rates-quoted</guid>
+      <pubDate>Tue, 15 Dec 2026 09:00:00 +0000</pubDate>
+      <description>Base vs. quote currencies, pips, and bid-ask spreads demystified.</description>
+    </item>
+    <item>
+      <title>What makes a startup's business model different?</title>
+      <link>https://lychheangaidev.com/#/article/startup-business-model-differences</link>
+      <guid isPermaLink="false">quasonym:startup-business-model-differences</guid>
+      <pubDate>Tue, 15 Dec 2026 09:00:00 +0000</pubDate>
+      <description>Why venture-backed firms prioritize network effects and unit economics over early profit.</description>
+    </item>
+    <item>
+      <title>Inflation explained with an everyday example</title>
+      <link>https://lychheangaidev.com/#/article/inflation-everyday-example</link>
+      <guid isPermaLink="false">quasonym:inflation-everyday-example</guid>
+      <pubDate>Tue, 15 Dec 2026 09:00:00 +0000</pubDate>
+      <description>The difference between disinflation, deflation, and why grocery bills stay elevated.</description>
+    </item>
+    <item>
+      <title>Five ways small businesses use AI tools</title>
+      <link>https://lychheangaidev.com/#/article/small-business-ai-tools</link>
+      <guid isPermaLink="false">quasonym:small-business-ai-tools</guid>
+      <pubDate>Tue, 15 Dec 2026 08:00:00 +0000</pubDate>
+      <description>Practical automation in customer support, bookkeeping, and localized marketing.</description>
+    </item>
+    <item>
+      <title>What to know before choosing an AI writing assistant</title>
+      <link>https://lychheangaidev.com/#/article/choosing-ai-assistant</link>
+      <guid isPermaLink="false">quasonym:choosing-ai-assistant</guid>
+      <pubDate>Mon, 14 Dec 2026 09:00:00 +0000</pubDate>
+      <description>A practical checklist covering accuracy, privacy, and integration with existing docs.</description>
+    </item>
+    <item>
+      <title>Stock index vs. individual stock: what is the difference?</title>
+      <link>https://lychheangaidev.com/#/article/stock-index-vs-individual-stock</link>
+      <guid isPermaLink="false">quasonym:stock-index-vs-individual-stock</guid>
+      <pubDate>Mon, 14 Dec 2026 09:00:00 +0000</pubDate>
+      <description>Comparing diversification, market-cap weighting, and single-company risk.</description>
+    </item>
+    <item>
+      <title>Why retailers are investing in online services</title>
+      <link>https://lychheangaidev.com/#/article/retailers-online-services</link>
+      <guid isPermaLink="false">quasonym:retailers-online-services</guid>
+      <pubDate>Mon, 14 Dec 2026 09:00:00 +0000</pubDate>
+      <description>Retail media networks and loyalty memberships are boosting thin retail margins.</description>
+    </item>
+    <item>
+      <title>What a central bank does</title>
+      <link>https://lychheangaidev.com/#/article/what-central-bank-does</link>
+      <guid isPermaLink="false">quasonym:what-central-bank-does</guid>
+      <pubDate>Mon, 14 Dec 2026 09:00:00 +0000</pubDate>
+      <description>Interest rates, lender-of-last-resort liquidity, and bank supervision.</description>
+    </item>
+    <item>
+      <title>Cybersecurity basics for everyday users</title>
+      <link>https://lychheangaidev.com/#/article/cybersecurity-basics</link>
+      <guid isPermaLink="false">quasonym:cybersecurity-basics</guid>
+      <pubDate>Mon, 14 Dec 2026 08:00:00 +0000</pubDate>
+      <description>Three high-impact habits that prevent 99% of credential-stuffing and account takeovers.</description>
+    </item>
+    <item>
+      <title>What moves oil prices, in plain English</title>
+      <link>https://lychheangaidev.com/#/article/what-moves-oil-prices</link>
+      <guid isPermaLink="false">quasonym:what-moves-oil-prices</guid>
+      <pubDate>Sun, 13 Dec 2026 09:00:00 +0000</pubDate>
+      <description>Supply quotas, refinery capacity, and seasonal demand explained.</description>
+    </item>
+    <item>
+      <title>How a major tech company built its ecosystem</title>
+      <link>https://lychheangaidev.com/#/article/tech-ecosystem-strategy</link>
+      <guid isPermaLink="false">quasonym:tech-ecosystem-strategy</guid>
+      <pubDate>Sun, 13 Dec 2026 09:00:00 +0000</pubDate>
+      <description>Hardware-software integration and developer platforms create durable moats.</description>
+    </item>
+    <item>
+      <title>What a research paper actually found, and its limits</title>
+      <link>https://lychheangaidev.com/#/article/research-paper-limits</link>
+      <guid isPermaLink="false">quasonym:research-paper-limits</guid>
+      <pubDate>Sun, 13 Dec 2026 09:00:00 +0000</pubDate>
+      <description>How to spot statistical noise, small sample sizes, and survivorship bias.</description>
+    </item>
+    <item>
+      <title>Lessons from first-time founders</title>
+      <link>https://lychheangaidev.com/#/article/lessons-first-time-founders</link>
+      <guid isPermaLink="false">quasonym:lessons-first-time-founders</guid>
+      <pubDate>Sat, 12 Dec 2026 09:00:00 +0000</pubDate>
+      <description>Why talking to paying users early beats perfecting a pitch deck in isolation.</description>
+    </item>
+    <item>
+      <title>What is known, and not yet known, about a viral claim</title>
+      <link>https://lychheangaidev.com/#/article/viral-claim-fact-check</link>
+      <guid isPermaLink="false">quasonym:viral-claim-fact-check</guid>
+      <pubDate>Sat, 12 Dec 2026 09:00:00 +0000</pubDate>
+      <description>Tracing screenshots back to primary regulatory filings before acting on market rumors.</description>
+    </item>
+  </channel>
+</rss>
