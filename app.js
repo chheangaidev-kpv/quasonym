@@ -842,8 +842,9 @@ function renderHomeView(root) {
     { key: "finance", titleIdx: 3, ad: false }
   ];
 
-  const sectionsHTML = sectionsConfig.map(sec => {
+  const sectionsHTML = sectionsConfig.map((sec, secIdx) => {
     const items = ARTICLES.filter(a => a.placement === "section" && a.primaryCat === sec.key);
+    const isFeature = secIdx === 0 && items.length > 1;
     return `
       <section class="pt-7 cat-section">
         <div class="border-t-2 border-[#141414] pt-2.5 flex items-baseline justify-between gap-4">
@@ -852,41 +853,46 @@ function renderHomeView(root) {
             ${t("all")} <i data-lucide="chevron-right" class="w-4 h-4"></i>
           </a>
         </div>
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-5 mt-4">
-          ${items.map(a => storyCardHTML(a, true)).join("")}
-          ${sec.ad ? `<div class="pb-4 mb-4">${sidebarAdHTML()}</div>` : ""}
-        </div>
+        ${isFeature ? `
+          <div class="mt-4 grid grid-cols-1 gap-x-6 lg:grid-cols-12">
+            <div class="lg:col-span-6">${storyCardHTML(items[0])}</div>
+            <div class="border-t border-[#E6E8EA] lg:col-span-6 lg:border-l lg:border-t-0 lg:pl-6">
+              ${items.slice(1).map(a => compactRowHTML(a)).join("")}
+            </div>
+          </div>
+        ` : `
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-5 mt-4">
+            ${items.map(a => storyCardHTML(a, true)).join("")}
+            ${sec.ad ? `<div class="pb-4 mb-4">${sidebarAdHTML()}</div>` : ""}
+          </div>
+        `}
       </section>
     `;
   }).join("");
 
   root.innerHTML = `
-    <!-- Asymmetric 12-Column Hero Grid -->
-    <section class="grid grid-cols-1 lg:grid-cols-12 gap-x-6 py-5" aria-label="Latest explainers">
-      <div class="lg:col-span-5 lg:border-r lg:border-[#E6E8EA] lg:pr-6 pb-5 lg:pb-0">
-        <article class="lead-card">
-          <a href="#/article/${lead.id}" class="block">
+    <!-- Front page: lead feature + latest column -->
+    <section class="py-5" aria-label="Latest explainers">
+      <div class="grid grid-cols-1 gap-x-10 gap-y-7 lg:grid-cols-12">
+        <article class="lead-card lg:col-span-7">
+          <a href="#/article/${lead.id}" class="block group">
             ${imgHTML(lead.image, artTitle(lead))}
           </a>
           <div class="mt-4 flex flex-wrap items-center gap-2">
             ${badgeHTML(lead)}
             ${lead.live ? `<span class="live"><i></i>${t("live")}</span>` : ""}
-            <span class="text-[12px] font-medium text-[#545658]">${escapeHtml(lead.published || "")}</span>
+            <span class="text-[11.5px] font-medium uppercase tracking-wide text-[#64748B]">${escapeHtml(lead.published || "")}</span>
           </div>
           <a href="#/article/${lead.id}" class="block">
-            <h1 class="serif hl text-[28px] sm:text-[36px] leading-[1.1] font-bold mt-2.5 text-[#141414]">
+            <h1 class="serif hl text-[30px] leading-[1.06] font-bold mt-2 text-[#0F172A] sm:text-[40px] lg:text-[44px]">
               ${artTitle(lead)}
             </h1>
-            <p class="mt-3 text-[15px] leading-snug text-[#545658]">${artDeck(lead)}</p>
+            <p class="article-dek mt-3">${artDeck(lead)}</p>
           </a>
-          <a href="#/article/${lead.id}" class="read-link mt-2.5">
-            Read explainer <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
-          </a>
-          <div class="mt-3.5 flex items-center gap-3 text-[12px] text-[#545658]">
-            <span>
-              <a href="#/category/${lead.primaryCat}" class="font-semibold text-[#141414] hover:underline">${catLabel(lead.primaryCat)}</a>
-              · ${lead.readMin || 1} ${t("mr")}
-            </span>
+          <div class="mt-3 flex flex-wrap items-center gap-x-3 gap-y-1 text-[12px] text-[#64748B]">
+            <span class="font-semibold text-[#0F172A]">By ${escapeHtml(lead.author || "Quasonym Research Desk")}</span>
+            <span aria-hidden="true">·</span>
+            <span>${lead.readMin || 1} ${t("mr")}</span>
             <span class="flex items-center gap-2.5 ml-auto">
               ${likeButtonHTML(lead.id)}
               ${commentLinkHTML(lead.id)}
@@ -895,15 +901,33 @@ function renderHomeView(root) {
               </button>
             </span>
           </div>
+          <a href="#/article/${lead.id}" class="read-link mt-3">
+            Read explainer <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+          </a>
         </article>
-      </div>
 
-      <div class="lg:col-span-7">
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-x-5">
-          ${secondary.slice(0, 2).map(a => storyCardHTML(a)).join("")}
-        </div>
-        <div class="border-t border-[#E6E8EA]">
-          ${secondary.slice(2, 6).map(a => compactRowHTML(a)).join("")}
+        <div class="lg:col-span-5 lg:border-l lg:border-[#E6E8EA] lg:pl-8">
+          <div class="flex items-baseline justify-between border-b-2 border-[#141414] pb-2">
+            <h2 class="text-[12px] font-bold uppercase tracking-[0.14em] text-[#0F172A]">Latest explainers</h2>
+            <span class="mono text-[10px] text-[#64748B]">${String(secondary.length).padStart(2, "0")}</span>
+          </div>
+          <ol class="divide-y divide-[#E6E8EA]">
+            ${secondary.map((a, i) => `
+              <li>
+                <a href="#/article/${a.id}" class="group flex gap-3 py-3.5">
+                  <span class="mono w-5 shrink-0 pt-1 text-[11px] text-[#94A3B8]">${String(i + 1).padStart(2, "0")}</span>
+                  <span class="min-w-0">
+                    <span class="serif block text-[16px] font-bold leading-snug text-[#141414] group-hover:underline">${artTitle(a)}</span>
+                    <span class="mt-1 flex flex-wrap items-center gap-x-2 gap-y-0.5 text-[11px] text-[#64748B]">
+                      <span class="font-semibold uppercase tracking-wide text-[#1D4ED8]">${catLabel(a.primaryCat)}</span>
+                      <span aria-hidden="true">·</span>
+                      <span>${a.readMin || 1} ${t("mr")}</span>
+                    </span>
+                  </span>
+                </a>
+              </li>
+            `).join("")}
+          </ol>
         </div>
       </div>
     </section>
