@@ -1,0 +1,323 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Creator Studio · QUASONYM (QSN)</title>
+  <meta name="description" content="QUASONYM Creator Studio - publish explainers directly from your browser.">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#C8102E">
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="./portal.css">
+  <style>
+    .studio { max-width: 1080px; margin: 0 auto; padding: 26px 16px 60px; }
+    .studio-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 10px; border-bottom: 1px solid var(--line); padding-bottom: 12px; margin-bottom: 18px; }
+    .studio-head h1 { margin: 0; font-size: 30px; letter-spacing: -0.02em; }
+    .studio-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 22px; align-items: start; }
+    .field { margin-bottom: 14px; }
+    .field label { display: block; font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: .08em; color: var(--meta); margin-bottom: 5px; }
+    .field input, .field select, .field textarea {
+      width: 100%; border: 1px solid var(--line); background: #fff; padding: 9px 10px;
+      font: inherit; font-size: 14px; color: var(--ink); border-radius: 2px;
+    }
+    .field textarea { min-height: 320px; resize: vertical; line-height: 1.6; }
+    .field input:focus, .field select:focus, .field textarea:focus { outline: 2px solid var(--red); outline-offset: 1px; }
+    .toolbar { display: flex; flex-wrap: wrap; gap: 4px; margin-bottom: 6px; }
+    .toolbar button { border: 1px solid var(--line); background: #fff; padding: 5px 9px; font-size: 12px; font-weight: 700; border-radius: 2px; }
+    .toolbar button:hover { border-color: var(--ink); }
+    .publish { background: var(--red); color: #fff; border: 0; padding: 11px 18px; font-weight: 800; font-size: 13px; border-radius: 2px; }
+    .publish:disabled { opacity: .5; }
+    .preview { border: 1px solid var(--line); background: #fff; padding: 18px; min-height: 320px; font-size: 16px; line-height: 1.7; }
+    .preview h2 { font-size: 21px; margin: 18px 0 8px; }
+    .preview blockquote { border-left: 3px solid var(--red); margin: 14px 0; padding-left: 12px; font-size: 18px; }
+    .preview img { max-width: 100%; height: auto; margin: 10px 0; }
+    .status { font-size: 12.5px; margin-top: 10px; min-height: 18px; color: var(--meta); }
+    .gate { border: 1px solid var(--line); background: #fff; padding: 26px; text-align: center; }
+    .gate h2 { margin-top: 0; }
+    .tabs { display: flex; gap: 6px; margin-bottom: 8px; }
+    .tabs button { border: 1px solid var(--line); background: #fff; padding: 6px 12px; font-size: 12px; font-weight: 700; }
+    .tabs button[aria-selected="true"] { background: var(--ink); color: #fff; border-color: var(--ink); }
+    @media (max-width: 860px) { .studio-grid { grid-template-columns: minmax(0, 1fr); } }
+  </style>
+</head>
+<body>
+  <div class="utility">
+    <div class="wrap utility-inner">
+      <span>QUASONYM · Creator Studio</span>
+      <span><strong>Admin only</strong></span>
+    </div>
+  </div>
+
+  <header class="masthead">
+    <div class="wrap masthead-inner">
+      <a class="logo" href="./index.html" aria-label="QUASONYM home">
+<svg class="brand-mark" viewBox="0 0 38 38" width="38" height="38" role="img" aria-label="QUASONYM emblem">
+          <defs>
+            <linearGradient id="qsnCrest" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#C8102E"/><stop offset="1" stop-color="#18181B"/>
+            </linearGradient>
+          </defs>
+          <path d="M12.5 1.8h13L35.2 9.4v19.2L25.5 36.2h-13L2.8 28.6V9.4z" fill="url(#qsnCrest)"/>
+          <circle cx="18" cy="18" r="7" fill="none" stroke="#FFFFFF" stroke-width="2.4"/>
+          <path d="M22.4 22.4 26 26" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round"/>
+          <path d="M29.6 10.6l1.2 3 3 1.2-3 1.2-1.2 3-1.2-3-3-1.2 3-1.2z" fill="#FFFFFF"/>
+        </svg>
+        <span class="logo-word">QUASONYM</span>
+        <span class="brand-badge">GLOBAL</span>
+      </a>
+      <a href="./index.html" class="live-badge" style="border-color:#111111;color:#111111;margin-left:auto">← Back to publication</a>
+    </div>
+  </header>
+
+  <main class="studio">
+    <div class="studio-head">
+      <h1>Creator Studio</h1>
+      <span id="studio-user" style="font-size:12.5px;color:#595959"></span>
+    </div>
+
+    <section id="studio-gate" class="gate" hidden>
+      <h2 id="gate-title">Connecting…</h2>
+      <p id="gate-copy" style="color:#595959;font-size:14px"></p>
+      <button type="button" id="gate-action" class="publish" hidden>Open sign in</button>
+    </section>
+
+    <form id="studio-form" class="studio-grid" hidden>
+      <div>
+        <div class="field">
+          <label for="post-title">Headline</label>
+          <input id="post-title" required maxlength="140" placeholder="e.g. Why bond yields move before central banks act">
+        </div>
+        <div class="field">
+          <label for="post-slug">Slug (URL)</label>
+          <input id="post-slug" required pattern="[a-z0-9-]+" placeholder="why-bond-yields-move-first">
+        </div>
+        <div class="field">
+          <label for="post-summary">Summary / deck</label>
+          <textarea id="post-summary" rows="2" maxlength="300" style="min-height:70px" placeholder="One or two sentences that frame the story."></textarea>
+        </div>
+        <div class="field">
+          <label for="post-category">Category</label>
+          <select id="post-category"></select>
+        </div>
+        <div class="field">
+          <label for="cover-file">Cover image (upload or URL)</label>
+          <input id="cover-file" type="file" accept="image/jpeg,image/png,image/webp">
+          <input id="cover-url" type="url" placeholder="https://… or upload a file" style="margin-top:6px">
+        </div>
+      </div>
+
+      <div>
+        <div class="tabs" role="tablist">
+          <button type="button" role="tab" aria-selected="true" data-tab="write">Write</button>
+          <button type="button" role="tab" aria-selected="false" data-tab="preview">Live preview</button>
+        </div>
+        <div id="write-pane">
+          <div class="toolbar" role="toolbar" aria-label="Formatting">
+            <button type="button" data-format="h2">H2 Subheading</button>
+            <button type="button" data-format="bold"><strong>B</strong> Bold</button>
+            <button type="button" data-format="italic"><em>I</em> Italic</button>
+            <button type="button" data-format="quote">❝ Blockquote</button>
+            <button type="button" data-format="list">• Bullet list</button>
+            <button type="button" data-format="image">🖼 Inline image</button>
+          </div>
+          <div class="field">
+            <label for="post-body" class="sr-only">Story content</label>
+            <textarea id="post-body" spellcheck="true" placeholder="Start writing…&#10;&#10;## A subheading&#10;Paragraph text.&#10;&#10;> A pull quote."></textarea>
+          </div>
+        </div>
+        <div id="preview-pane" hidden>
+          <div class="preview" id="preview"></div>
+        </div>
+        <div style="display:flex;align-items:center;gap:12px">
+          <button type="submit" class="publish" id="publish-btn">Publish Live</button>
+          <span class="status" id="studio-status" role="status"></span>
+        </div>
+      </div>
+    </form>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <p style="margin:0;color:#595959">© 2026 Quasonym Insights. Creator Studio writes to your Supabase project only.</p>
+    </div>
+  </footer>
+
+  <script src="./config.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="./supabase-client.js"></script>
+  <script src="./app.js"></script>
+  <script>
+    (function () {
+      "use strict";
+      var CATEGORIES = ["Anime & Art", "AI Tools", "Money & Hustles", "Tech & Gaming", "Global Markets", "Viral & Culture", "Ideas & Hacks"];
+      var $ = function (s) { return document.querySelector(s); };
+      var client = window.QSN && window.QSN.client;
+      var gate = $("#studio-gate"), form = $("#studio-form"), gateTitle = $("#gate-title"), gateCopy = $("#gate-copy"), gateAction = $("#gate-action");
+      var status = $("#studio-status"), publishBtn = $("#publish-btn");
+      var currentUser = null;
+
+      $("#post-category").innerHTML = CATEGORIES.map(function (c) {
+        var opt = document.createElement("option");
+        opt.value = c;
+        opt.textContent = c;
+        return opt.outerHTML;
+      }).join("");
+
+      function showGate(title, copy, action) {
+        form.hidden = true;
+        gate.hidden = false;
+        gateTitle.textContent = title;
+        gateCopy.textContent = copy;
+        if (action) { gateAction.hidden = false; gateAction.onclick = action; } else { gateAction.hidden = true; }
+      }
+
+      function check(user) {
+        currentUser = user;
+        if (!client) {
+          showGate("Connect your database", "Add your Supabase URL and anon key to config.js to open the studio. The full schema is in supabase-schema.sql.", null);
+          return;
+        }
+        if (!user) {
+          showGate("Sign in required", "The studio is restricted to the publication administrator.", function () { if (window.QSNUI) window.QSNUI.openAuth(); });
+          return;
+        }
+        if (!window.QSN.isAdmin(user)) {
+          showGate("Not authorized", "This account (" + user.email + ") is not the administrator. Sign in with the ADMIN_EMAIL account.", function () { client.auth.signOut(); });
+          return;
+        }
+        gate.hidden = true;
+        form.hidden = false;
+        $("#studio-user").textContent = user.email + " · admin";
+      }
+
+      if (!client) check(null);
+      else {
+        client.auth.getSession().then(function (r) { check(r.data.session ? r.data.session.user : null); });
+        client.auth.onAuthStateChange(function (_e, s) { check(s ? s.user : null); });
+      }
+
+      var titleInput = $("#post-title"), slugInput = $("#post-slug"), body = $("#post-body");
+      titleInput.addEventListener("input", function () {
+        if (slugInput.dataset.touched === "true") return;
+        slugInput.value = titleInput.value.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 80);
+      });
+      slugInput.addEventListener("input", function () { slugInput.dataset.touched = "true"; });
+
+      function wrap(before, after) {
+        var start = body.selectionStart, end = body.selectionEnd;
+        var selected = body.value.slice(start, end);
+        body.value = body.value.slice(0, start) + before + selected + after + body.value.slice(end);
+        body.focus();
+        body.selectionStart = start + before.length;
+        body.selectionEnd = start + before.length + selected.length;
+        renderPreview();
+      }
+      document.querySelector(".toolbar").addEventListener("click", function (e) {
+        var btn = e.target.closest("[data-format]");
+        if (!btn) return;
+        var kind = btn.dataset.format;
+        if (kind === "h2") wrap("\n## ", "\n");
+        else if (kind === "bold") wrap("**", "**");
+        else if (kind === "italic") wrap("*", "*");
+        else if (kind === "quote") wrap("\n> ", "\n");
+        else if (kind === "list") wrap("\n- ", "\n");
+        else if (kind === "image") {
+          var url = prompt("Image URL (or upload it in the cover field first)");
+          if (url) wrap("\n![image](" + url + ")\n", "");
+        }
+      });
+
+      function escapeHTML(s) {
+        return String(s).replace(/[&<>"']/g, function (c) { return ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]; });
+      }
+
+      /* Line-based markdown -> semantic HTML. Everything is escaped first. */
+      function toHTML(text) {
+        var lines = String(text || "").split(/\r?\n/);
+        var html = [], listOpen = false;
+        function closeList() { if (listOpen) { html.push("</ul>"); listOpen = false; } }
+        lines.forEach(function (raw) {
+          var line = raw.trim();
+          if (!line) { closeList(); return; }
+          if (line.indexOf("## ") === 0) { closeList(); html.push("<h2>" + inline(line.slice(3)) + "</h2>"); return; }
+          if (line.indexOf("> ") === 0) { closeList(); html.push("<blockquote>" + inline(line.slice(2)) + "</blockquote>"); return; }
+          if (line.indexOf("- ") === 0) {
+            if (!listOpen) { html.push("<ul>"); listOpen = true; }
+            html.push("<li>" + inline(line.slice(2)) + "</li>");
+            return;
+          }
+          var img = line.match(/^!\[([^\]]*)\]\(([^)]+)\)$/);
+          if (img) { closeList(); html.push('<figure><img src="' + escapeHTML(img[2]) + '" alt="' + escapeHTML(img[1]) + '"><figcaption>' + escapeHTML(img[1]) + "</figcaption></figure>"); return; }
+          closeList();
+          html.push("<p>" + inline(line) + "</p>");
+        });
+        closeList();
+        return html.join("\n");
+      }
+
+      function inline(text) {
+        return escapeHTML(text)
+          .replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>")
+          .replace(/\*([^*]+)\*/g, "<em>$1</em>");
+      }
+
+      function renderPreview() {
+        $("#preview").innerHTML = window.QSNUI ? window.QSNUI.sanitizeHTML(toHTML(body.value)) : toHTML(body.value);
+      }
+      body.addEventListener("input", renderPreview);
+
+      document.querySelector(".tabs").addEventListener("click", function (e) {
+        var btn = e.target.closest("[data-tab]");
+        if (!btn) return;
+        document.querySelectorAll(".tabs button").forEach(function (b) { b.setAttribute("aria-selected", String(b === btn)); });
+        var preview = btn.dataset.tab === "preview";
+        $("#write-pane").hidden = preview;
+        $("#preview-pane").hidden = !preview;
+        if (preview) renderPreview();
+      });
+
+      /* Cover upload to Supabase Storage, or a pasted URL. */
+      $("#cover-file").addEventListener("change", async function (e) {
+        var file = e.target.files && e.target.files[0];
+        if (!file || !client) return;
+        status.textContent = "Uploading cover…";
+        var path = "covers/" + Date.now() + "-" + file.name.replace(/[^a-zA-Z0-9.]+/g, "-");
+        var upload = await client.storage.from(window.QSN.bucket).upload(path, file, { cacheControl: "3600", upsert: false });
+        if (upload.error) { status.textContent = upload.error.message; return; }
+        var pub = client.storage.from(window.QSN.bucket).getPublicUrl(path);
+        $("#cover-url").value = pub.data.publicUrl;
+        status.textContent = "Cover uploaded.";
+      });
+
+      form.addEventListener("submit", async function (e) {
+        e.preventDefault();
+        if (!client || !currentUser || !window.QSN.isAdmin(currentUser)) return;
+        var html = toHTML(body.value);
+        if (!html.trim()) { status.textContent = "Write something first."; return; }
+        publishBtn.disabled = true;
+        status.textContent = "Publishing…";
+        var row = {
+          slug: slugInput.value.trim(),
+          title: titleInput.value.trim(),
+          summary: $("#post-summary").value.trim(),
+          category: $("#post-category").value,
+          author: (currentUser.user_metadata && currentUser.user_metadata.display_name) || "QUASONYM Desk",
+          cover_url: $("#cover-url").value.trim() || null,
+          content: html,
+          published: true,
+          author_id: currentUser.id
+        };
+        var result = await client.from("articles").insert(row);
+        publishBtn.disabled = false;
+        if (result.error) { status.textContent = result.error.message; return; }
+        if (confirm("Published. Notify all registered readers?")) {
+          await client.from("notifications").insert({ user_id: null, title: "New story: " + row.title, body: row.summary || "A new explainer just went live.", url: "./article.html?slug=" + encodeURIComponent(row.slug) });
+        }
+        status.textContent = "Published - opening the story…";
+        location.href = "./article.html?slug=" + encodeURIComponent(row.slug);
+      });
+    })();
+  </script>
+</body>
+</html>

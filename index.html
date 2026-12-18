@@ -14,7 +14,7 @@
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23BB1919'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-family='Arial,Helvetica,sans-serif' font-weight='800' font-size='12' fill='%23FFFFFF'%3EQSN%3C/text%3E%3C/svg%3E">
   <link rel="stylesheet" href="portal.css">
 </head>
-<body>
+<body data-static-feed="true">
   <!-- ============ Utility bar ============ -->
   <div class="utility">
     <div class="wrap utility-inner">
@@ -27,10 +27,35 @@
   <header class="masthead">
     <div class="wrap masthead-inner">
       <a class="logo" href="index.html" aria-label="QUASONYM home">
-        <span class="logo-blocks" aria-hidden="true"><span>Q</span><span>S</span><span>N</span></span>
+<svg class="brand-mark" viewBox="0 0 38 38" width="38" height="38" role="img" aria-label="QUASONYM emblem">
+          <defs>
+            <linearGradient id="qsnCrest" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#C8102E"/><stop offset="1" stop-color="#18181B"/>
+            </linearGradient>
+          </defs>
+          <path d="M12.5 1.8h13L35.2 9.4v19.2L25.5 36.2h-13L2.8 28.6V9.4z" fill="url(#qsnCrest)"/>
+          <circle cx="18" cy="18" r="7" fill="none" stroke="#FFFFFF" stroke-width="2.4"/>
+          <path d="M22.4 22.4 26 26" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round"/>
+          <path d="M29.6 10.6l1.2 3 3 1.2-3 1.2-1.2 3-1.2-3-3-1.2 3-1.2z" fill="#FFFFFF"/>
+        </svg>
         <span class="logo-word">QUASONYM</span>
+        <span class="brand-badge">GLOBAL</span>
       </a>
-      <span class="live-badge"><span class="live-dot" aria-hidden="true"></span>Live Updates</span>
+      <div class="masthead-tools">
+        <a id="studio-link" class="nav-auth-btn" href="./editor.html" hidden>Studio</a>
+        <div class="notif-wrap">
+          <button id="notif-btn" class="nav-auth-btn" aria-expanded="false" aria-label="Notifications">
+            <span aria-hidden="true">🔔</span>
+            <span id="notif-count" class="notif-badge" hidden>0</span>
+          </button>
+          <div id="notif-panel" class="notif-panel" hidden>
+            <div class="notif-head"><strong>Notifications</strong><button id="mark-read" type="button">Mark all as read</button></div>
+            <div id="notif-list"></div>
+          </div>
+        </div>
+        <div id="auth-area"></div>
+        <span class="live-badge"><span class="live-dot" aria-hidden="true"></span>Live Updates</span>
+      </div>
     </div>
   </header>
 
@@ -61,6 +86,12 @@
         <div class="meta"><span>Quasonym Technology Desk</span><span class="dot">·</span><span>5 min read</span></div>
       </div>
     </section>
+
+    <!-- ADSTERRA_IN_FEED_BANNER -->
+    <div class="ad ad-native" data-ad="in-feed">
+      <span class="ad-label">Advertisement</span>
+      <span>In-feed banner</span>
+    </div>
 
     <section class="section" id="latest">
       <div class="section-head">
@@ -116,10 +147,15 @@
     </div>
   </div>
 
+  <script src="config.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="supabase-client.js"></script>
+  <script src="app.js"></script>
+
   <script type="module">
     import { ARTICLES } from './articles-data.js';
 
-    const CATEGORIES = ['All', 'Tech & AI', 'Global Markets', 'Anime & Visual Art', 'Creator Economy'];
+    const CATEGORIES = ['All','Anime & Art','AI Tools','Money & Hustles','Tech & Gaming','Global Markets','Viral & Culture','Ideas & Hacks'];
     const params = new URLSearchParams(location.search);
     let activeCategory = CATEGORIES.includes(params.get('cat')) ? params.get('cat') : 'All';
     let searchQuery = '';
@@ -148,9 +184,10 @@
     }
 
     function renderNav() {
-      document.getElementById('catnav').innerHTML = CATEGORIES.map((c) =>
-        `<button type="button" data-cat="${esc(c)}" aria-current="${c === activeCategory}">${esc(c)}</button>`
-      ).join('');
+      document.getElementById('catnav').innerHTML = CATEGORIES.map((c) => {
+        const count = c === 'All' ? byDate.length : byDate.filter((a) => a.category === c).length;
+        return `<button type="button" data-cat="${esc(c)}" aria-current="${c === activeCategory}">${esc(c)}<span class="pill-count">${count}</span></button>`;
+      }).join('');
     }
 
     function renderHero(list) {
@@ -183,8 +220,13 @@
               ${top.map((a, i) => `<li><span class="num">${i + 1}</span><a href="${url(a)}">${esc(a.title)}</a></li>`).join('')}
             </ol>
           </div>
-          <!-- ADSTERRA_SIDEBAR_300x250 -->
+          <!-- ADSTERRA_SIDEBAR_TOP_300x250 -->
           <div class="ad ad-300" data-ad="sidebar">
+            <span class="ad-label">Advertisement</span>
+            <span>300 x 250</span>
+          </div>
+          <!-- ADSTERRA_STICKY_SIDEBAR_300x250 -->
+          <div class="ad ad-300 ad-sticky" data-ad="sticky-sidebar">
             <span class="ad-label">Advertisement</span>
             <span>300 x 250</span>
           </div>

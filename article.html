@@ -3,17 +3,20 @@
 <head>
   <meta charset="utf-8">
   <title>QUASONYM (QSN) - Explainers</title>
-  <meta name="description" content="Read AI, markets, world and culture explainers from QUASONYM (QSN).">
+  <meta name="description" content="Read AI, markets, culture and creator-economy explainers from QUASONYM (QSN).">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#BB1919">
+  <meta name="theme-color" content="#C8102E">
   <meta name="robots" content="index, follow">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="QUASONYM (QSN)">
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23BB1919'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-family='Arial,Helvetica,sans-serif' font-weight='800' font-size='12' fill='%23FFFFFF'%3EQSN%3C/text%3E%3C/svg%3E">
-  <link rel="stylesheet" href="portal.css">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://*.supabase.co https://*.adsterra.com https://*.highperformanceformat.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://images.unsplash.com https://*.supabase.co https://*.adsterra.com; connect-src 'self' https://*.supabase.co; frame-src https://*.adsterra.com https://*.highperformanceformat.com; base-uri 'self'; form-action 'self'">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="./portal.css">
 </head>
 <body>
   <div class="read-progress" id="read-progress" aria-hidden="true"></div>
+
   <div class="utility">
     <div class="wrap utility-inner">
       <span id="today-date"></span>
@@ -23,26 +26,49 @@
 
   <header class="masthead">
     <div class="wrap masthead-inner">
-      <a class="logo" href="index.html" aria-label="QUASONYM home">
-        <span class="logo-blocks" aria-hidden="true"><span>Q</span><span>S</span><span>N</span></span>
+      <a class="logo" href="./index.html" aria-label="QUASONYM home">
+<svg class="brand-mark" viewBox="0 0 38 38" width="38" height="38" role="img" aria-label="QUASONYM emblem">
+          <defs>
+            <linearGradient id="qsnCrest" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#C8102E"/><stop offset="1" stop-color="#18181B"/>
+            </linearGradient>
+          </defs>
+          <path d="M12.5 1.8h13L35.2 9.4v19.2L25.5 36.2h-13L2.8 28.6V9.4z" fill="url(#qsnCrest)"/>
+          <circle cx="18" cy="18" r="7" fill="none" stroke="#FFFFFF" stroke-width="2.4"/>
+          <path d="M22.4 22.4 26 26" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round"/>
+          <path d="M29.6 10.6l1.2 3 3 1.2-3 1.2-1.2 3-1.2-3-3-1.2 3-1.2z" fill="#FFFFFF"/>
+        </svg>
         <span class="logo-word">QUASONYM</span>
+        <span class="brand-badge">GLOBAL</span>
       </a>
-      <span class="live-badge"><span class="live-dot" aria-hidden="true"></span>Live Updates</span>
+      <div class="masthead-tools">
+        <a id="studio-link" class="nav-auth-btn" href="./editor.html" hidden>Studio</a>
+        <div class="notif-wrap">
+          <button id="notif-btn" class="nav-auth-btn" aria-expanded="false" aria-label="Notifications">
+            <span aria-hidden="true">🔔</span>
+            <span id="notif-count" class="notif-badge" hidden>0</span>
+          </button>
+          <div id="notif-panel" class="notif-panel" hidden>
+            <div class="notif-head"><strong>Notifications</strong><button id="mark-read" type="button">Mark all as read</button></div>
+            <div id="notif-list"></div>
+          </div>
+        </div>
+        <div id="auth-area"></div>
+      </div>
     </div>
   </header>
 
   <nav class="catnav" aria-label="Sections">
     <div class="wrap catnav-inner">
-      <a href="index.html" style="padding:11px 13px;font-size:13px;font-weight:700">Home</a>
-      <a href="index.html?cat=World" style="padding:11px 13px;font-size:13px;font-weight:700">World</a>
-      <a href="index.html?cat=AI%20%26%20Tech" style="padding:11px 13px;font-size:13px;font-weight:700">AI &amp; Tech</a>
-      <a href="index.html?cat=Markets" style="padding:11px 13px;font-size:13px;font-weight:700">Markets</a>
-      <a href="index.html?cat=Anime%20%26%20Culture" style="padding:11px 13px;font-size:13px;font-weight:700">Anime &amp; Culture</a>
-      <a href="index.html?cat=Explainers" style="padding:11px 13px;font-size:13px;font-weight:700">Explainers</a>
+      <a href="./index.html" class="nav-static">All</a>
+      <a href="./index.html?cat=Tech+%26+AI" class="nav-static">Tech &amp; AI</a>
+      <a href="./index.html?cat=Global+Markets" class="nav-static">Global Markets</a>
+      <a href="./index.html?cat=Anime+%26+Visual+Art" class="nav-static">Anime &amp; Visual Art</a>
+      <a href="./index.html?cat=Creator+Economy" class="nav-static">Creator Economy</a>
     </div>
   </nav>
 
-  <!-- ADSTERRA_TOP_728x90 -->
+  <!-- ADSTERRA_TOP_LEADERBOARD_728x90 -->
   <div class="wrap">
     <div class="ad ad-728" data-ad="top">
       <span class="ad-label">Advertisement</span>
@@ -51,207 +77,119 @@
   </div>
 
   <main class="wrap" id="article-root">
-    <noscript><p style="padding:30px 0">This story needs JavaScript. The rest of the site works without it.</p></noscript>
+    <article>
+      <header class="article-head">
+        <p class="kicker" id="art-kicker">Explainers</p>
+        <h1 id="art-title">Loading…</h1>
+        <p class="summary" id="art-summary"></p>
+        <div class="meta byline">
+          <span>By <strong id="art-author">QUASONYM Desk</strong></span>
+          <span class="dot">·</span><span id="art-date"></span>
+          <span class="dot">·</span><span id="art-read"></span>
+        </div>
+      </header>
+
+      <figure class="article-hero">
+        <div class="thumb"><img id="art-image" alt="" width="1200" height="675" decoding="async"></div>
+        <figcaption class="caption">QUASONYM editorial photography</figcaption>
+      </figure>
+
+      <div class="article-layout">
+        <div class="article-body" id="art-body"></div>
+
+        <aside class="article-rail" aria-label="Sidebar">
+          <!-- ADSTERRA_SIDEBAR_RECTANGLE_300x250 -->
+          <div class="ad ad-300" data-ad="sidebar">
+            <span class="ad-label">Advertisement</span>
+            <span>300 x 250</span>
+          </div>
+          <!-- ADSTERRA_STICKY_SIDEBAR_300x250 -->
+          <div class="ad ad-300 ad-sticky" data-ad="sticky-sidebar">
+            <span class="ad-label">Advertisement</span>
+            <span>300 x 250</span>
+          </div>
+          <div class="box">
+            <h2>About this desk</h2>
+            <p style="font-size:13px;color:#595959;margin:0">QUASONYM publishes independent explainers on AI, markets, culture and the creator economy. Market figures are educational simulations.</p>
+          </div>
+        </aside>
+      </div>
+
+      <!-- ADSTERRA_IN_ARTICLE_NATIVE -->
+      <div class="ad ad-native" data-ad="in-article">
+        <span class="ad-label">Advertisement</span>
+        <span>Native / In-article</span>
+      </div>
+
+      <section class="section" id="comments">
+        <div class="section-head"><h2>Discussion</h2><span class="meta" style="font-size:12px;color:#595959">Be respectful. Spam and links are removed.</span></div>
+        <form id="comment-form" class="comment-form">
+          <label class="sr-only" for="comment-input">Write a comment</label>
+          <textarea id="comment-input" rows="3" maxlength="1000" minlength="2" placeholder="Add to the discussion…" required></textarea>
+          <div class="comment-actions">
+            <span id="comment-msg" class="comment-msg" role="status"></span>
+            <button type="submit" class="auth-primary">Post comment</button>
+          </div>
+        </form>
+        <div id="comments-list" class="comments-list"></div>
+      </section>
+    </article>
   </main>
+
+  <!-- Floating reaction & share pill -->
+  <div class="reaction-pill" role="group" aria-label="Reactions and sharing">
+    <button id="love-btn" class="reaction-btn" aria-pressed="false" aria-label="Love this article">
+      <span aria-hidden="true">❤️</span> Love <span id="love-count">0</span>
+    </button>
+    <a class="reaction-btn" href="#comments">💬 Comments</a>
+    <button id="copy-link" class="reaction-btn">🔗 Copy link</button>
+  </div>
 
   <footer class="site-footer">
     <div class="footer-inner">
       <div class="footer-brand">
         <span class="logo-blocks" aria-hidden="true"><span>Q</span><span>S</span><span>N</span></span>
-        <strong style="color:#141414">QUASONYM</strong>
+        <strong style="color:#111111">QUASONYM</strong>
         <span>· Independent Explainers</span>
       </div>
       <nav class="footer-links" aria-label="Site policies">
-        <a href="about.html">About</a>
-        <a href="editorial-standards.html">Editorial Standards</a>
-        <a href="privacy.html">Privacy Policy</a>
-        <a href="terms.html">Terms of Use</a>
-        <a href="cookies.html">Cookie Notice</a>
-        <a href="disclaimer.html">Disclaimer</a>
-        <a href="contact.html">Contact</a>
+        <a href="./about.html">About</a>
+        <a href="./editorial-standards.html">Editorial Standards</a>
+        <a href="./privacy.html">Privacy Policy</a>
+        <a href="./terms.html">Terms of Use</a>
+        <a href="./cookies.html">Cookie Notice</a>
+        <a href="./disclaimer.html">Disclaimer</a>
+        <a href="./contact.html">Contact</a>
       </nav>
-      <p style="margin:0;color:#5A5A5A">© 2026 Quasonym Insights. Educational editorial &amp; simulated market data. Advertising is served by third parties such as Adsterra.</p>
+      <p style="margin:0;color:#595959">© 2026 Quasonym Insights. Educational editorial &amp; simulated market data. Advertising is served by third parties such as Adsterra.</p>
     </div>
   </footer>
 
-  <div class="cookie" id="cookie" role="region" aria-label="Cookie and advertising disclosure">
-    <p>We use cookies and similar technologies to keep the site working, measure traffic and show ads from partners including Adsterra. Read our <a href="privacy.html">Privacy Policy</a> and <a href="terms.html">Terms of Use</a>.</p>
-    <div class="cookie-actions">
-      <button type="button" class="decline" id="cookie-decline">Essential only</button>
-      <button type="button" class="accept" id="cookie-accept">Accept</button>
-    </div>
+  <!-- ADSTERRA_SOCIAL_BAR -->
+  <div class="ad ad-social" data-ad="social-bar">
+    <span class="ad-label">Advertisement</span>
+    <span>Social Bar</span>
   </div>
 
-  <script type="module">
-    import { ARTICLES } from './articles-data.js';
-
-    const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-    const fmtDate = (iso) => new Date(iso).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' });
-    const id = new URLSearchParams(location.search).get('id');
-    const article = ARTICLES.find((a) => a.slug === id || a.id === id);
-    const root = document.getElementById('article-root');
-
-    const dateLine = document.getElementById('today-date');
-    if (dateLine) dateLine.textContent = new Date().toLocaleDateString('en-US', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' });
-
-    const cookie = document.getElementById('cookie');
-    const COOKIE_KEY = 'quasonym_cookie_choice';
-    try { if (localStorage.getItem(COOKIE_KEY)) cookie.classList.add('is-hidden'); } catch {}
-    const choose = (value) => { try { localStorage.setItem(COOKIE_KEY, value); } catch {} cookie.classList.add('is-hidden'); };
-    document.getElementById('cookie-accept').addEventListener('click', () => choose('accepted'));
-    document.getElementById('cookie-decline').addEventListener('click', () => choose('essential'));
-
-    // Remember what this visitor actually reads (drives "Most Read" on the home page).
-    if (article) {
-      try {
-        const reads = JSON.parse(localStorage.getItem('quasonym_portal_reads') || '{}');
-        reads[article.slug] = (reads[article.slug] || 0) + 1;
-        localStorage.setItem('quasonym_portal_reads', JSON.stringify(reads));
-      } catch {}
-    }
-
-    if (!article) {
-      document.title = 'Story not found - QUASONYM (QSN)';
-      root.innerHTML = `
-        <section style="padding:40px 0">
-          <p class="kicker">404</p>
-          <h1 style="font-size:34px;letter-spacing:-0.02em">We could not find that explainer</h1>
-          <p style="color:#5A5A5A">It may have been renamed or the link is incomplete.</p>
-          <p><a href="index.html" style="color:#BB1919;font-weight:700">← Back to QUASONYM home</a></p>
-        </section>`;
-    } else {
-      document.title = `${article.title} - QUASONYM (QSN)`;
-      const set = (sel, attr, value) => { const el = document.querySelector(sel); if (el) el.setAttribute(attr, value); };
-      set('meta[name="description"]', 'content', article.summary);
-      set('meta[property="og:title"]', 'content', article.title);
-      set('meta[property="og:description"]', 'content', article.summary);
-      set('meta[property="og:image"]', 'content', article.image);
-
-      const related = ARTICLES
-        .filter((a) => a.slug !== article.slug && a.category === article.category)
-        .slice(0, 3);
-      const fallbackRelated = ARTICLES.filter((a) => a.slug !== article.slug).slice(0, 3);
-      const relatedList = related.length ? related : fallbackRelated;
-
-      const topFive = [...ARTICLES].sort((a, b) => Date.parse(b.date) - Date.parse(a.date)).slice(0, 5);
-
-      let paragraphCount = 0;
-      const inArticleAd = `
-        <!-- ADSTERRA_IN_ARTICLE_NATIVE -->
-        <div class="ad ad-native" data-ad="in-article">
-          <span class="ad-label">Advertisement</span>
-          <span>Native / In-article</span>
-        </div>`;
-      const content = (article.content || []).map((block) => {
-        if (typeof block !== 'string') {
-          if (block && block.type === 'quote') return `<blockquote>${esc(block.text)}</blockquote>`;
-          if (block && block.type === 'takeaways') {
-            return `<div class="takeaways" style="border:1px solid #E5E5E0;border-left:4px solid #C8102E;background:#fff;padding:14px 18px;margin:20px 0">
-              <b style="font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:#C8102E">Key takeaways</b>
-              <ul style="margin:8px 0 0;padding-left:18px;font-size:15px;line-height:1.6">${block.items.map((i) => `<li>${esc(i)}</li>`).join('')}</ul>
-            </div>`;
-          }
-          return '';
-        }
-        if (block.startsWith('## ')) return `<h2>${esc(block.slice(3))}</h2>`;
-        paragraphCount += 1;
-        return `<p>${esc(block)}</p>` + (paragraphCount === 3 ? inArticleAd : '');
-      }).join('');
-
-      const shareUrl = location.href;
-
-      root.innerHTML = `
-        <article>
-          <header class="article-head">
-            <p class="kicker"><a href="index.html?cat=${encodeURIComponent(article.category)}">${esc(article.category)}</a></p>
-            <h1>${esc(article.title)}</h1>
-            <p class="summary">${esc(article.summary)}</p>
-            <div class="meta byline">
-              <span>By <strong>${esc(article.author)}</strong></span>
-              <span class="dot">·</span><span>${fmtDate(article.date)}</span>
-              <span class="dot">·</span><span>${article.readTime} min read</span>
-            </div>
-            <div class="share-bar">
-              <span>Share</span>
-              <button type="button" id="copy-link">Copy link</button>
-              <a href="https://x.com/intent/tweet?url=${encodeURIComponent(shareUrl)}&text=${encodeURIComponent(article.title)}" target="_blank" rel="noopener">X</a>
-              <a href="https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(shareUrl)}" target="_blank" rel="noopener">Facebook</a>
-              <a href="https://t.me/share/url?url=${encodeURIComponent(shareUrl)}&text=${encodeURIComponent(article.title)}" target="_blank" rel="noopener">Telegram</a>
-            </div>
-          </header>
-
-          <figure class="article-hero">
-            <div class="thumb"><img src="${esc(article.image)}" alt="${esc(article.title)}" width="1200" height="675" decoding="async"></div>
-            <figcaption class="caption">${esc(article.author)} · QUASONYM editorial photography</figcaption>
-          </figure>
-
-          <div class="article-layout">
-            <div class="article-body">
-              ${content}
-
-              <p style="font-size:12px;color:#5A5A5A;border-top:1px solid #E2E2E2;padding-top:12px">
-                Educational explanation, not personal financial advice. Market figures shown across QUASONYM are simulated or delayed.
-              </p>
-            </div>
-
-            <aside class="article-rail" aria-label="Sidebar">
-              <!-- ADSTERRA_SIDEBAR_300x250 -->
-              <div class="ad ad-300" data-ad="sidebar">
-                <span class="ad-label">Advertisement</span>
-                <span>300 x 250</span>
-              </div>
-
-              <div class="box">
-                <h2>Most Read</h2>
-                <div class="top-stories">
-                  <ol>
-                    ${topFive.map((a, i) => `<li><span class="num">${i + 1}</span><a href="article.html?id=${encodeURIComponent(a.slug)}">${esc(a.title)}</a></li>`).join('')}
-                  </ol>
-                </div>
-              </div>
-            </aside>
-          </div>
-
-          <section class="section related">
-            <div class="section-head"><h2>Up Next</h2><a href="index.html">All explainers</a></div>
-            <div class="related-grid">
-              ${relatedList.map((a) => `
-                <article class="feature-card">
-                  <a href="article.html?id=${encodeURIComponent(a.slug)}">
-                    <div class="thumb"><img src="${esc(a.image)}" alt="${esc(a.title)}" width="1200" height="675" loading="lazy" decoding="async"></div>
-                  </a>
-                  <span class="kicker">${esc(a.category)}</span>
-                  <h3><a href="article.html?id=${encodeURIComponent(a.slug)}">${esc(a.title)}</a></h3>
-                </article>
-              `).join('')}
-            </div>
-          </section>
-        </article>
-      `;
-
-      // Reading progress (rAF-throttled, 3px crimson bar)
-      const progress = document.getElementById('read-progress');
-      let ticking = false;
-      const updateProgress = () => {
+  <script src="./config.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="./supabase-client.js"></script>
+  <script src="./app.js"></script>
+  <script>
+    (function () {
+      var dateLine = document.getElementById('today-date');
+      if (dateLine) dateLine.textContent = new Date().toLocaleDateString('en-US', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' });
+      var progress = document.getElementById('read-progress');
+      var ticking = false;
+      function update() {
         ticking = false;
-        const doc = document.documentElement;
-        const max = doc.scrollHeight - window.innerHeight;
-        const pct = max > 0 ? Math.min(100, Math.max(0, (window.scrollY / max) * 100)) : 0;
-        progress.style.width = pct.toFixed(2) + '%';
-      };
-      window.addEventListener('scroll', () => {
-        if (!ticking) { ticking = true; requestAnimationFrame(updateProgress); }
-      }, { passive: true });
-      window.addEventListener('resize', updateProgress, { passive: true });
-      updateProgress();
-
-      const copyBtn = document.getElementById('copy-link');
-      copyBtn.addEventListener('click', async () => {
-        try { await navigator.clipboard.writeText(shareUrl); copyBtn.textContent = 'Link copied'; }
-        catch { copyBtn.textContent = 'Copy failed'; }
-        setTimeout(() => { copyBtn.textContent = 'Copy link'; }, 1800);
-      });
-    }
+        var max = document.documentElement.scrollHeight - window.innerHeight;
+        progress.style.width = (max > 0 ? Math.min(100, Math.max(0, (window.scrollY / max) * 100)) : 0).toFixed(2) + '%';
+      }
+      window.addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
+      window.addEventListener('resize', update, { passive: true });
+      update();
+    })();
   </script>
 </body>
 </html>
